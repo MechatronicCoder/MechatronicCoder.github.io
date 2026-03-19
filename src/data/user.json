@@ -1,0 +1,55 @@
+{
+  "name": "William Huaman",
+  "title": "Software Engineer",
+  "bio": "Joven de 24 años bachiller en Ingeniería Mecatrónica, con ganas de aprender sobre el mundo tecnológico. Interesado por los videojuegos, el machine learning y la robótica.",
+  "avatar": "https://avatars.githubusercontent.com/u/179059922?v=4",
+  "location": "Lima, Perú",
+  "email": "wfhh.2001@gmail.com",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/MechatronicCoder" }
+  ],
+  "skills": [
+    "Python", "C", "C++", "Rust", "Kotlin", "JavaScript", "R",
+    "SolidWorks", "Autodesk Inventor", "Fusion 360", "TIA Portal"
+  ],
+  "projects": [
+    {
+      "name": "ThermalTrack",
+      "description": "Aplicación Android para monitoreo de termos solares, construida con Kotlin y Jetpack Compose.",
+      "url": ""
+    },
+    {
+      "name": "Caminos Óptimos",
+      "description": "Sistema de optimización de tuberías de ventilación para techos inclinados.",
+      "url": ""
+    },
+    {
+      "name": "SaludGame",
+      "description": "Aplicación de gamificación orientada al cuidado de la salud.",
+      "url": ""
+    },
+    {
+      "name": "StillNest",
+      "description": "Aplicación de escritorio construida con Tauri y TypeScript, enfocada en bienestar y calma.",
+      "url": ""
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "company": "",
+      "period": "Agosto 2025 – Presente",
+      "description": "Desarrollo de software aplicando conocimientos en múltiples lenguajes y tecnologías."
+    },
+    {
+      "role": "Programador Junior",
+      "company": "Autowasi",
+      "period": "Septiembre 2024 – Julio 2025",
+      "description": "Desarrollo y mantenimiento de software en el área de programación."
+    }
+  ],
+  "education": {
+    "degree": "Bachiller en Ingeniería Mecatrónica",
+    "university": "Universidad Nacional de Trujillo"
+  }
+}

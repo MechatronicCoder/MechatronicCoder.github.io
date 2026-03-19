@@ -1,0 +1,355 @@
+---
+import user from '../data/user.json';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{user.name} — Portfolio</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        background: #0f0f0f;
+        color: #e5e5e5;
+        line-height: 1.6;
+        padding: 7rem 1rem 2rem;
+      }
+
+      main {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+
+      .hero       { animation: fadeUp 0.7s ease both; }
+      section:nth-child(1) { animation: fadeUp 0.7s ease 0.1s both; }
+      section:nth-child(2) { animation: fadeUp 0.7s ease 0.2s both; }
+      section:nth-child(3) { animation: fadeUp 0.7s ease 0.3s both; }
+      section:nth-child(4) { animation: fadeUp 0.7s ease 0.4s both; }
+      section:nth-child(5) { animation: fadeUp 0.7s ease 0.5s both; }
+      section:nth-child(6) { animation: fadeUp 0.7s ease 0.6s both; }
+
+      /* HERO */
+      .hero {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+        padding-top: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #1e1e1e;
+      }
+
+      .hero-info {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.2rem;
+      }
+
+      .hero img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #2a2a2a;
+      }
+
+      .hero h1 {
+        font-size: 1.7rem;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .hero p.title {
+        font-size: 0.95rem;
+        color: #888;
+      }
+
+      .hero p.location {
+        font-size: 0.82rem;
+        color: #555;
+        margin-top: 0.1rem;
+      }
+
+      /* ASCII FLAG */
+      #flag-container {
+        margin-top: 0.8rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      #flag {
+        font-family: monospace;
+        font-size: 0.7rem;
+        line-height: 1.1;
+        letter-spacing: 1px;
+        display: block;
+        animation: fadeIn 1s ease 0.5s both;
+        user-select: none;
+      }
+
+      .flag-label {
+        font-size: 0.65rem;
+        color: #3a3a3a;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      /* SECTION */
+      section {
+        margin-bottom: 2.5rem;
+      }
+
+      h2 {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #555;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #1e1e1e;
+        padding-bottom: 0.4rem;
+      }
+
+      p { color: #aaa; font-size: 0.95rem; }
+
+      /* SKILLS */
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .skill {
+        background: #1a1a1a;
+        border: 1px solid #2a2a2a;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        color: #ccc;
+        transition: border-color 0.2s, color 0.2s;
+      }
+
+      .skill:hover {
+        border-color: #444;
+        color: #fff;
+      }
+
+      /* PROJECTS */
+      .project {
+        margin-bottom: 1.2rem;
+        padding: 0.8rem 1rem;
+        border: 1px solid #1e1e1e;
+        border-radius: 8px;
+        transition: border-color 0.2s;
+      }
+
+      .project:hover { border-color: #333; }
+
+      .project h3 {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #e5e5e5;
+      }
+
+      .project p {
+        font-size: 0.85rem;
+        color: #666;
+        margin-top: 0.2rem;
+      }
+
+      .project a {
+        font-size: 0.8rem;
+        color: #555;
+        text-decoration: none;
+        margin-top: 0.3rem;
+        display: inline-block;
+        transition: color 0.2s;
+      }
+
+      .project a:hover { color: #aaa; }
+
+      /* EXPERIENCE */
+      .exp { margin-bottom: 1.2rem; }
+
+      .exp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .exp h3 {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #e5e5e5;
+      }
+
+      .exp .period {
+        font-size: 0.8rem;
+        color: #555;
+      }
+
+      .exp .company { font-size: 0.85rem; color: #666; }
+      .exp p { font-size: 0.85rem; color: #666; margin-top: 0.3rem; }
+
+      /* LINKS */
+      .links {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .links a {
+        font-size: 0.85rem;
+        color: #666;
+        text-decoration: none;
+        border-bottom: 1px solid #2a2a2a;
+        padding-bottom: 1px;
+        transition: color 0.2s, border-color 0.2s;
+      }
+
+      .links a:hover { color: #ccc; border-color: #555; }
+    </style>
+  </head>
+  <body>
+    <main>
+
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-info">
+          <img src={user.avatar} alt={user.name} />
+          <div>
+            <h1>{user.name}</h1>
+            <p class="title">{user.title}</p>
+            <p class="location">{user.location}</p>
+          </div>
+        </div>
+
+        <!-- ASCII FLAG -->
+        <div id="flag-container">
+          <pre id="flag"></pre>
+        </div>
+      </div>
+
+      <!-- BIO -->
+      <section>
+        <h2>About</h2>
+        <p>{user.bio}</p>
+      </section>
+
+      <!-- SKILLS -->
+      <section>
+        <h2>Skills</h2>
+        <div class="skills">
+          {user.skills.map(skill => <span class="skill">{skill}</span>)}
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section>
+        <h2>Projects</h2>
+        {user.projects.map(p => (
+          <div class="project">
+            <h3>{p.name}</h3>
+            <p>{p.description}</p>
+            {p.url && <a href={p.url} target="_blank">Ver proyecto →</a>}
+          </div>
+        ))}
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section>
+        <h2>Experience</h2>
+        {user.experience.map(e => (
+          <div class="exp">
+            <div class="exp-header">
+              <h3>{e.role}</h3>
+              <span class="period">{e.period}</span>
+            </div>
+            {e.company && <div class="company">{e.company}</div>}
+            <p>{e.description}</p>
+          </div>
+        ))}
+      </section>
+
+      <!-- EDUCATION -->
+      <section>
+        <h2>Education</h2>
+        <div class="exp">
+          <h3>{user.education.degree}</h3>
+          <div class="company">{user.education.university}</div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section>
+        <h2>Contact</h2>
+        <div class="links">
+          {user.email && <a href={`mailto:${user.email}`}>{user.email}</a>}
+          {user.links.map(l => <a href={l.url} target="_blank">{l.label}</a>)}
+        </div>
+      </section>
+
+    </main>
+
+    <script>
+      const flagEl = document.getElementById('flag');
+      const ROWS = 5;
+      const COLS = 24;
+      // Peruvian flag: red | white | red (each 1/3)
+      const RED   = '#C8102E';
+      const WHITE = '#e8e8e8';
+
+      function getStripeColor(col: number): string {
+        const third = COLS / 3;
+        if (col < third || col >= third * 2) return RED;
+        return WHITE;
+      }
+
+      let t = 0;
+
+      function render() {
+        let html = '';
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            // Wave: shift columns based on row + time
+            const wave = Math.sin(r * 0.7 + t) * 2.5;
+            const shiftedCol = ((c - Math.round(wave)) % COLS + COLS) % COLS;
+            const color = getStripeColor(shiftedCol);
+            // Vary character brightness with wave for depth
+            const brightness = 0.7 + 0.3 * Math.sin(c * 0.4 + r * 0.3 + t);
+            const char = brightness > 0.85 ? '█' : brightness > 0.6 ? '▓' : '▒';
+            html += `<span style="color:${color}">${char}</span>`;
+          }
+          html += '\n';
+        }
+        flagEl!.innerHTML = html;
+        t += 0.07;
+        requestAnimationFrame(render);
+      }
+
+      render();
+    </script>
+  </body>
+</html>
